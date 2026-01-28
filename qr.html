@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* LEFT PANEL */
+        .left {
+            width: 30%;
+            background: #1e3c72;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .qr-box {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* PASSPORT SIZE SQUARE PHOTO */
+        .photo-box {
+            width: 150px;
+            height: 150px;
+            margin: 15px auto 0;
+            border: 3px solid white;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .download-btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* RIGHT PANEL */
+        .right {
+            width: 70%;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #1e3c72;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT -->
+    <div class="left">
+        <h2 id="studentName"></h2>
+        <p id="studentRoll"></p>
+
+        <div class="qr-box">
+            <div id="qrcode"></div>
+        </div>
+
+        <!-- PASSPORT PHOTO BELOW QR -->
+        <div class="photo-box">
+            <img id="studentPhoto" alt="Student Photo">
+        </div>
+
+        <button class="download-btn" onclick="downloadQR()">⬇ Download QR</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <h2>📊 Attendance History</h2>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+            <tr>
+                <td colspan="2">No Student Data Found</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<script>
+const name = sessionStorage.getItem("studentName");
+const roll = sessionStorage.getItem("studentRoll");
+const photo = sessionStorage.getItem("studentPhoto");
+
+if (!name || !roll || !photo) {
+    alert("No student data found");
+    window.location.href = "index.html";
+}
+
+document.getElementById("studentName").innerText = name;
+document.getElementById("studentRoll").innerText = "Roll No: " + roll;
+document.getElementById("studentPhoto").src = photo;
+
+new QRCode(document.getElementById("qrcode"), {
+    text: roll,
+    width: 180,
+    height: 180
+});
+
+function downloadQR() {
+    const canvas = document.querySelector("#qrcode canvas");
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL();
+    link.download = roll + "_QR.png";
+    link.click();
+}
+</script>
+
+</body>
+</html>

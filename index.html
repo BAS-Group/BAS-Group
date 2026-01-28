@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2a5298;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #777;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📌 Automatic Attendance</h2>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Enter Name" required>
+        <input type="text" id="roll" placeholder="Enter Roll No" required>
+        <input type="file" id="photo" accept="image/*" required>
+        <button type="submit">Generate QR</button>
+    </form>
+
+    <div class="footer">Student QR Generator</div>
+</div>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const roll = document.getElementById("roll").value;
+    const photoFile = document.getElementById("photo").files[0];
+
+    if (!photoFile) {
+        alert("Please upload a photo");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        // Store data in sessionStorage
+        sessionStorage.setItem("studentName", name);
+        sessionStorage.setItem("studentRoll", roll);
+        sessionStorage.setItem("studentPhoto", reader.result);
+
+        // Redirect
+        window.location.href = "qr.html";
+    };
+
+    reader.readAsDataURL(photoFile);
+});
+</script>
+
+</body>
+</html>
